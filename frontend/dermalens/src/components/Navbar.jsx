@@ -56,7 +56,7 @@ function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-cyan-500/10 bg-[#020617]/75 backdrop-blur-2xl">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-5">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-5">
         <a
           href="/"
           onClick={(e) => handleNavigation(e, "/")}
@@ -71,8 +71,8 @@ function Navbar() {
           </span>
         </a>
 
-        <div className="flex items-center gap-4 text-sm font-medium md:gap-7">
-          <div className="hidden items-center gap-2 text-cyan-300 lg:flex">
+        <div className="flex w-full min-w-0 items-center gap-4 overflow-x-auto whitespace-nowrap text-sm font-medium md:w-auto md:flex-1 xl:justify-end lg:gap-5">
+          <div className="hidden shrink-0 items-center gap-2 text-cyan-300 2xl:flex">
             <div className="h-2 w-2 animate-pulse rounded-full bg-cyan-400" />
             <span>AI Restoration Active</span>
           </div>
@@ -93,7 +93,16 @@ function Navbar() {
             How It Works
           </button>
 
-          {/* Added Metrics Navigation Link */}
+          <a
+            href="/architecture"
+            onClick={(e) => handleNavigation(e, "/architecture")}
+            className={linkClass("/architecture")}
+            aria-current={currentPath === "/architecture" ? "page" : undefined}
+          >
+            Architecture
+          </a>
+
+          {/* Metrics Navigation Link */}
           <a
             href="/metrics"
             onClick={(e) => handleNavigation(e, "/metrics")}
@@ -119,7 +128,7 @@ function Navbar() {
           </a>
 
           <a
-            href="https://github.com/stutikatiyar/dermalens"
+            href="https://github.com/stutikatiyar/dermalens2"
             target="_blank"
             rel="noopener noreferrer"
             className="hidden text-slate-400 transition hover:text-white sm:block"
