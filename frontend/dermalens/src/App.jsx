@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import Home from "./pages/Home";
 import Evaluation from "./pages/Evaluation";
 import Milestones from "./pages/Milestones";
-import MetricsPage from "./components/MetricsPage"; // Adjust path if placed in ./pages/MetricsPage
+import MetricsPage from "./components/MetricsPage";
+import Architecture from "./pages/Architecture";
 
 function getPage() {
   const path = window.location.pathname.replace(/\/$/, "") || "/";
@@ -13,6 +14,10 @@ function getPage() {
 
   if (path === "/milestones") {
     return "milestones";
+  }
+
+  if (path === "/architecture") {
+    return "architecture";
   }
 
   if (path === "/metrics") {
@@ -43,6 +48,8 @@ function App() {
       document.title = "DermaLens | Evaluation";
     } else if (page === "milestones") {
       document.title = "DermaLens | Milestones";
+    } else if (page === "architecture") {
+      document.title = "DermaLens | System Architecture";
     } else if (page === "metrics") {
       document.title = "DermaLens | Reliability Metrics";
     } else {
@@ -56,6 +63,10 @@ function App() {
 
   if (page === "milestones") {
     return <Milestones />;
+  }
+
+  if (page === "architecture") {
+    return <Architecture />;
   }
 
   if (page === "metrics") {
