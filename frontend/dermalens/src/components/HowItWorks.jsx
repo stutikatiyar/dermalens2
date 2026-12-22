@@ -191,7 +191,7 @@ const stages = [
 
 
 
-export default function HowItWorks() {
+export function ArchitectureContent() {
 
   const [activeId, setActiveId] = useState("validate");
 
@@ -201,7 +201,7 @@ export default function HowItWorks() {
 
     <section
 
-      id="how-it-works"
+      id="system-architecture"
 
       className="relative z-10 mx-auto w-full max-w-7xl scroll-mt-24 px-5 py-20 md:px-8 md:py-28"
 
@@ -597,4 +597,68 @@ function ArchitectureLayer({ label, title, tech, items }) {
 
   );
 
+}
+
+// The home page keeps a compact overview; the interactive architecture has its own route.
+export default function HowItWorks() {
+  const steps = [
+    {
+      number: "01",
+      title: "Assess image quality",
+      description: "Measure brightness, sharpness, contrast and noise to identify the image's actual degradation.",
+    },
+    {
+      number: "02",
+      title: "Generate adaptive candidates",
+      description: "Apply targeted corrections and use lesion-aware processing when the segmentation mask is reliable.",
+    },
+    {
+      number: "03",
+      title: "Validate and compare",
+      description: "Evaluate candidates against the original, preserve it if none passes, and report classifier confidence separately.",
+    },
+  ];
+
+  const openArchitecture = (event) => {
+    if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (window.location.pathname !== "/architecture") {
+      window.history.pushState({}, "", "/architecture");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    }
+  };
+
+  return (
+    <section id="how-it-works" className="relative z-10 mx-auto w-full max-w-7xl scroll-mt-28 px-5 py-16 md:px-8 md:py-20">
+      <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div className="max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-[0.3em] text-cyan-300">How it works</p>
+          <h2 className="mt-3 text-3xl font-black tracking-tight text-white md:text-4xl">
+            Assess, enhance and validate
+          </h2>
+          <p className="mt-3 leading-7 text-slate-400">
+            DermaLens chooses corrections based on image quality and checks the result against the original.
+          </p>
+        </div>
+        <a
+          href="/architecture"
+          onClick={openArchitecture}
+          className="w-fit shrink-0 rounded-xl border border-cyan-400/25 bg-cyan-400/10 px-5 py-3 text-sm font-semibold text-cyan-200 transition hover:bg-cyan-400/20"
+        >
+          Explore system architecture →
+        </a>
+      </div>
+      <div className="grid gap-4 md:grid-cols-3">
+        {steps.map((step) => (
+          <div key={step.number} className="rounded-2xl border border-white/10 bg-[#071225]/85 p-6">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10 text-xs font-bold text-cyan-200">
+              {step.number}
+            </span>
+            <h3 className="mt-4 text-lg font-bold text-white">{step.title}</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-400">{step.description}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
 }
